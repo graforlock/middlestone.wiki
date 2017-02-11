@@ -1,19 +1,22 @@
 Result is an abstraction layer and the container type similar to that of Result in Rust programming language or Either in Haskell. 
 
-### `Result(x)`
+## `Result(x)`
 
 Abstract parent class for `Err` and `Ok` subclasses, indicates any result value. 
 
-- `.unwrap()` : returns the value currently held as Result's `x`.
+#### `.unwrap()` : 
+returns the value currently held as Result's `x`.
 
 *Example*:
 
 ```javascript
 const result = new Ok(1234);
+
 result.unwrap(); // 1234 
 ```
 
-- `.isOk()` : determines whether a result is `Ok` type of container.
+#### `.isOk()` : 
+ determines whether a result is `Ok` type of container.
 
 *Example*:
 
@@ -21,7 +24,8 @@ result.unwrap(); // 1234
 result.isOk() // true
 ```
 
-- `.isError()` : determines whether a result is `Err` type of container.
+#### `.isError()`: 
+determines whether a result is `Err` type of container.
 
 *Example*:
 
@@ -29,7 +33,8 @@ result.isOk() // true
 result.isError() // false
 ```
 
-- `.inspect()` : returns a `string` with representation of a container type and current `x` value. Helpful for pattern matching. 
+`.inspect()`: 
+returns a `string` with representation of a container type and current `x` value. Helpful for pattern matching.
 
 *Example*:
 
@@ -47,16 +52,27 @@ match(result.inspect()) {
 }
 ```
 
-### `Result.Err(x)`
+## `Result.Err(x)`
  
 Also known as `Either.Left`, indicates abstraction layer on top of more low level error handling, through `catch(err)`. 
 
-- `.map()`
-- `.orElse()`
+#### `.map(_)`:
+returns a constant, would not map the value.
 
-### `Result.Ok(x)`
+*Example*:
+
+```javascript
+const error = new Err('Error has occurred.');
+
+error.map(x => true);
+error.unwrap(); // still 'Error has occurred.'
+```
+
+#### `.orElse()`:
+
+## `Result.Ok(x)`
  
 Or `Either.Right`, indicates similar alternative for successful `try` attempt. 
 
-- `.map()`
-- `.orElse()`
+#### `.map()`
+#### `.orElse()`
