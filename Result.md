@@ -5,9 +5,33 @@ Result is an abstraction layer and the container type similar to that of Result 
 Abstract parent class for `Err` and `Ok` subclasses, indicates any result value. 
 
 - `.unwrap()` : returns the value currently held as Result's `x`.
+
+*Example*:
+
+```javascript
+const result = new Ok(1234);
+result.unwrap(); // 1234 
+```
+
 - `.isOk()` : determines whether a result is `Ok` type of container.
+
+*Example*:
+
+```javascript
+result.isOk() // true
+```
+
 - `.isError()` : determines whether a result is `Err` type of container.
-- `.inspect()` : returns a `string` with representation of a container type and current `x` value. Helpful for pattern matching, example:
+
+*Example*:
+
+```javascript
+result.isError() // false
+```
+
+- `.inspect()` : returns a `string` with representation of a container type and current `x` value. Helpful for pattern matching. 
+
+*Example*:
 
 ```javascript
 match(result.inspect()) {
