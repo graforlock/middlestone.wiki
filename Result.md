@@ -104,7 +104,7 @@ Or `Either.Right`, indicates similar alternative for successful `try` attempt.
 
 _ _ _
 
-#### `.map()`
+#### `.map(fn)`
 will map the `Ok` container value.
 
 *Example*:
@@ -117,7 +117,7 @@ mapped.unwrap(); // now 2468
 ```
 
 _ _ _
-#### `.orElse()`
+#### `.orElse(_)`
 returns a constant, would not map the value.
 
 *Example*:
