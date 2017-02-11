@@ -35,7 +35,7 @@ determines whether a result is `Err` type of container.
 result.isError() // false
 ```
 
-`.inspect()`: 
+#### `.inspect()`: 
 returns a `string` with representation of a container type and current `x` value. Helpful for pattern matching.
 
 *Example*:
