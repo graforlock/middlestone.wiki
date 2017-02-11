@@ -44,7 +44,7 @@ match(result.inspect()) {
     parseResult(result.unwrap());
     break;
   case 'Err(NaN)':
-    catchNaNError(result.unwrap());
+    catchNaN(result.unwrap());
     break;
   default: 
     otherwise(result.unwrap())
@@ -64,11 +64,21 @@ returns a constant, would not map the value.
 ```javascript
 const error = new Err('Error has occurred.');
 
-error.map(x => true);
-error.unwrap(); // still 'Error has occurred.'
+const mapped = error.map(x => true);
+mapped.unwrap(); // still 'Error has occurred.'
 ```
 
-#### `.orElse()`:
+#### `.orElse(fn)`:
+will map the `Err` container value.
+
+
+```javascript
+const error = new Err('Error has occurred.');
+
+const mapped = error.map(x => true)
+     .orElse(_ => 'Hey! I am new here.');
+mapped.unwrap(); // now 'Hey! I am new here.'
+```
 
 ## `Result.Ok(x)`
  
