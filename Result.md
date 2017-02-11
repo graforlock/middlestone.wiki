@@ -32,7 +32,7 @@ result.isOk() // true
 
 _ _ _
 
-#### `.isError()`
+#### `.isErr()`
 determines whether a result is `Err` type of container.
 
 *Example*:
