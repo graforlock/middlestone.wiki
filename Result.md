@@ -8,7 +8,7 @@ Abstract parent class for `Err` and `Ok` subclasses, indicates any result value.
 
 _ _ _
 
-#### `.unwrap()` : 
+#### `.unwrap()` 
 returns the value currently held as Result's `x`.
 
 *Example*:
@@ -21,7 +21,7 @@ result.unwrap(); // 1234
 
 _ _ _
 
-#### `.isOk()` : 
+#### `.isOk()` 
  determines whether a result is `Ok` type of container.
 
 *Example*:
@@ -32,7 +32,7 @@ result.isOk() // true
 
 _ _ _
 
-#### `.isError()`: 
+#### `.isError()`
 determines whether a result is `Err` type of container.
 
 *Example*:
@@ -43,7 +43,7 @@ result.isError() // false
 
 _ _ _
 
-#### `.inspect()`: 
+#### `.inspect()`
 returns a `string` with representation of a container type and current `x` value. Helpful for pattern matching.
 
 *Example*:
@@ -70,7 +70,7 @@ Also known as `Either.Left`, indicates abstraction layer on top of more low leve
 
 _ _ _
 
-#### `.map(_)`:
+#### `.map(_)`
 returns a constant, would not map the value.
 
 *Example*:
@@ -84,7 +84,7 @@ mapped.unwrap(); // still 'Error has occurred.'
 
 _ _ _
 
-#### `.orElse(fn)`:
+#### `.orElse(fn)`
 will map the `Err` container value.
 
 
