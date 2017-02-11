@@ -1,6 +1,8 @@
 Result is an abstraction layer and the container type similar to that of Result in Rust programming language or Either in Haskell. 
 
-## `Result(x)`
+_ _ _
+
+### `Result(x)`
 
 Abstract parent class for `Err` and `Ok` subclasses, indicates any result value. 
 
@@ -52,7 +54,9 @@ match(result.inspect()) {
 }
 ```
 
-## `Result.Err(x)`
+_ _ _
+
+### `Result.Err(x)`
  
 Also known as `Either.Left`, indicates abstraction layer on top of more low level error handling, through `catch(err)`. 
 
@@ -80,7 +84,9 @@ const mapped = error.map(x => true)
 mapped.unwrap(); // now 'Hey! I am new here.'
 ```
 
-## `Result.Ok(x)`
+_ _ _
+
+### `Result.Ok(x)`
  
 Or `Either.Right`, indicates similar alternative for successful `try` attempt. 
 
