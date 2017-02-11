@@ -107,6 +107,7 @@ _ _ _
 #### `.map()`
 will map the `Ok` container value.
 
+*Example*:
 
 ```javascript
 const ok = new Ok(1234);
@@ -119,6 +120,7 @@ _ _ _
 #### `.orElse()`
 returns a constant, would not map the value.
 
+*Example*:
 
 ```javascript
 const ok = new Ok('Some value.');
