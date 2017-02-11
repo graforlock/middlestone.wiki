@@ -2,7 +2,7 @@ Result is an abstraction layer and the container type similar to that of Result 
 
 _ _ _
 
-### `Result(x)`
+### `[Result(x)]()`
 
 Abstract parent class for `Err` and `Ok` subclasses, indicates any result value. 
 
@@ -56,7 +56,7 @@ match(result.inspect()) {
 
 _ _ _
 
-### `Result.Err(x)`
+### `[Result.Err(x)]()`
  
 Also known as `Either.Left`, indicates abstraction layer on top of more low level error handling, through `catch(err)`. 
 
@@ -86,7 +86,7 @@ mapped.unwrap(); // now 'Hey! I am new here.'
 
 _ _ _
 
-### `Result.Ok(x)`
+### `[Result.Ok(x)]()`
  
 Or `Either.Right`, indicates similar alternative for successful `try` attempt. 
 
