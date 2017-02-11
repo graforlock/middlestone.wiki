@@ -105,8 +105,27 @@ Or `Either.Right`, indicates similar alternative for successful `try` attempt.
 _ _ _
 
 #### `.map()`
+will map the `Ok` container value.
+
+
+```javascript
+const ok = new Ok(1234);
+
+const mapped = ok.map(x => x * 2);
+mapped.unwrap(); // now 2468
+```
 
 _ _ _
 #### `.orElse()`
+returns a constant, would not map the value.
+
+
+```javascript
+const ok = new Ok('Some value.');
+
+const mapped = ok.orElse(_ => 'Some other value!');
+mapped.unwrap(); // now 'Some value.'
+```
+
 
 _ _ _
