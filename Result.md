@@ -88,7 +88,7 @@ mapped.unwrap(); // now 'Hey! I am new here.'
 ```
 
 #### `.andThen(fn)`
-It will call `fn` on the promise value within `Result` container. Next returned value will be a new promise. Note the clear distinction, so it is NOT the same as calling `.then`, but a simple wrapper for side effects.  
+It will call `fn` on the promise value within `Result` container. Next returned value will be a new promise. If not, it will make a `isThennable` check and otherwise fall back to a `.map` behaviour. Note the clear distinction, so it is NOT the same as calling `.then`, but a simple wrapper for side effects.  
 
 
 ```javascript
@@ -96,7 +96,6 @@ client.fetchJSON(API_GET['200'])
    .then(Result => Result.andThen(handleOk).orElse(x => 'Error'))
                          .andThen(x => {success: x})); 
 // ^ above will always ignore orElse.
-// This code also assumes that handleOk returns a new Promise.
 
 ```
 
