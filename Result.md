@@ -188,7 +188,6 @@ const handleOk = (x) => {
   return x;
 }
 
-
 function handleResult(Result) {  
 	switch(Result.inspect()) {
 		case 'Err(404)' :
