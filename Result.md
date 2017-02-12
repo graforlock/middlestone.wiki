@@ -114,16 +114,16 @@ will map the `Ok` container value.
 ```javascript
 
 const ok = {
- immediate: new Ok(1234),
- promise: new Ok(new Promise(res => res(1234)))
+ value: new Ok(1234),
+ deferred: new Ok(new Promise(res => res(1234)))
 }
 
 
-const immediate = ok.immediate.map(x => x * 2);
-immediate.unwrap(); // now 2468
+const value = ok.immediate.map(x => x * 2);
+value.unwrap(); // now 2468
 
-const promise = ok.promise.map(x => x.then(v => v * 2));
-promise.unwrap().then(x => x); // now 2468
+const deferred = ok.deferred.map(x => x.then(v => v * 2));
+deferred.unwrap().then(x => x); // now 2468
 ```
 
 #### `.orElse(_)`
