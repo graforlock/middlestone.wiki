@@ -116,6 +116,12 @@ const ok = new Ok(1234);
 
 const mapped = ok.map(x => x * 2);
 mapped.unwrap(); // now 2468
+
+
+const okPromise = new Ok(new Promise(resolve => resolve(1234)));
+
+const mappedPromise = okPromise.map(x => x.then(v => v * 2));
+mappedPromise.unwrap().then(x => x); // now 2468
 ```
 
 #### `.orElse(_)`
