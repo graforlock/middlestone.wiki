@@ -180,7 +180,7 @@ const handleOk = (x) => {
 }
 
 
-function handleResult(Result) {  
+const handleResult = (Result) => {  
 	switch(Result.inspect()) {
 	  case 'Err(404)' :
           pageNotFound();
