@@ -196,6 +196,7 @@ const handleResult = (Result) => {
           return Result;
     }
  }
+
 client.fetchJSON(API_GET['200'])
    .then(Result => handleResult(Result));
 
