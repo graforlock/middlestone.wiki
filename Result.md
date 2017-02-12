@@ -118,13 +118,13 @@ const ok = {
  deferred: new Ok(new Promise(res => res(1234)))
 }
 
-
-const value = ok.immediate.map(x => x * 2);
+const value = ok.value.map(x => x * 2);
 value.unwrap(); // now 2468
 
 const deferred = ok.deferred.map(x => x.then(v => v * 2));
 deferred.unwrap().then(x => x); // now 2468
 ```
+Note: The above `Promise` example is crude in its nature as `.map` is a very low-level way of resolving asynchronous result. For a better way, see `.andThen`.
 
 #### `.orElse(_)`
 returns a constant, would not map the value.
