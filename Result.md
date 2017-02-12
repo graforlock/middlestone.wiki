@@ -94,7 +94,10 @@ It will call `fn` on the promise value within `Result` container. Next returned 
 ```javascript
 client.fetchJSON(API_GET['200'])
    .then(Result => Result.andThen(handleOk).orElse(x => 'Error'))
-                         .anThen(x => {success: x})); // this will always ignore orElse.
+                         .andThen(x => {success: x})); 
+// ^ above will always ignore orElse.
+// This code also assumes that handleOk returns a new Promise.
+
 ```
 
 _ _ _
