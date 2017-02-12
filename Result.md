@@ -88,7 +88,7 @@ mapped.unwrap(); // now 'Hey! I am new here.'
 ```
 
 #### `.andThen(fn)`
-It will call `fn` on the promise value within `Result` container. Next returned value will be a new promise. If not, it will make a `isThennable` check and otherwise fall back to a `.map` behaviour. Note the clear and intentional distinction: calling `.andThen` is NOT the same as calling `.then`, but a simple wrapper for side effects.  
+It will call `fn` on the promise value within `Result` container. The next returned value will be a new promise. If not a promise, and check for `.then` presence fails, it will fall back to a `.map` default behaviour. Note that  there is a clear and intentional distinction: calling `.andThen` is NOT the same as calling `.then`, but rather a simple wrapper around it for executing some side effects.  
 
 
 ```javascript
