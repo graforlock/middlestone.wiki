@@ -159,3 +159,47 @@ client.fetchJSON(API_GET['404'])
           	     .orElse(handleErr)); // alert box will show Error: 404.
 
 ```
+
+2) Pattern matching alternative (for more fine grained `Err` control):
+
+```javascript
+const API_GET = {
+  200: 'https://jsonplaceholder.typicode.com/posts/1',
+  404: 'https://jsonplaceholder.typicode.com/bad-route'
+};
+
+const client = middlewareClient(x => x.body); // retrieve comment body 
+
+const badRequest = (x) => console.warn('Bad Request: ', x);
+const redirect = () => console.log('Redirecting on 423....');
+const pageNotFound = () => console.warn('Page Not Found!');
+
+const handleOk = (x) => { 
+  alert(JSON.stringify(x))
+  return x;
+}
+
+
+function handleResult(Result) {  
+	switch(Result.inspect()) {
+	  case 'Err(404)' :
+          pageNotFound();
+          return Result;
+        case 'Err(423)' :
+          redirect();
+          return Result;
+        case 'Ok(200)'  :
+          handleOk(Result.unwrap());
+          return Result;
+        default: 
+          badRequest(Result.unwrap());
+          return Request;
+    }
+ }
+client.fetchJSON(API_GET['200'])
+   .then(Result => handleResult(Result));
+
+client.fetchJSON(API_GET['404'])
+   .then(Result => handleResult(Result));
+
+```
