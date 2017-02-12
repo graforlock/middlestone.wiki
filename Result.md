@@ -7,7 +7,7 @@ _ _ _
 Abstract parent class for `Err` and `Ok` subclasses, indicates any result value. 
 
 #### `.unwrap()` 
-returns the value currently held as Result's `x`.
+Returns the value currently held as Result's `x`.
 
 *Example*:
 
@@ -18,7 +18,7 @@ result.unwrap(); // 1234
 ```
 
 #### `.isOk()` 
- determines whether a result is `Ok` type of container.
+Determines whether a result is `Ok` type of container.
 
 *Example*:
 
@@ -28,7 +28,7 @@ result.isOk() // true
 
 
 #### `.isErr()`
-determines whether a result is `Err` type of container.
+Determines whether a result is `Err` type of container.
 
 *Example*:
 
@@ -37,7 +37,7 @@ result.isError() // false
 ```
 
 #### `.inspect()`
-returns a `string` with representation of a container type and current `x` value. Helpful for pattern matching.
+Returns a `string` with representation of a container type and current `x` value. Helpful for pattern matching.
 
 *Example*:
 
@@ -63,7 +63,7 @@ Also known as `Either.Left`, indicates abstraction layer on top of more low leve
 
 
 #### `.map(_)`
-returns a constant, would not map the value.
+Returns a constant, would not map the value.
 
 *Example*:
 
@@ -76,7 +76,7 @@ mapped.unwrap(); // still 'Error has occurred.'
 
 
 #### `.orElse(fn)`
-will map the `Err` container value.
+Will map the `Err` container value.
 
 
 ```javascript
@@ -85,6 +85,17 @@ const error = new Err('Error has occurred.');
 const mapped = error.map(x => true)
      .orElse(_ => 'Hey! I am new here.');
 mapped.unwrap(); // now 'Hey! I am new here.'
+```
+
+#### `.andThen(fn)`
+It will call `fn` on the promise within `Result` container. Next returned value will be a new promise. Note the clear distinction, so this is not just `.then`, as it is NOT the same, but a simple wrapper for side effects.  
+
+
+```javascript
+client.fetchJSON(API_GET['200'])
+   .then(Result => Result.andThen(handleOk)
+          	         .orElse(x => 'Error'))
+                         .anThen(x => {success: x})); // this will always ignore orElse.
 ```
 
 _ _ _
