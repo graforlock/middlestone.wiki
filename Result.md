@@ -148,6 +148,7 @@ _ _ _
 ```javascript
 import { middlewareClient } from 'thru';
  
+
 const API_GET = {
   200: 'https://jsonplaceholder.typicode.com/posts/1',
   404: 'https://jsonplaceholder.typicode.com/bad-route'
@@ -172,6 +173,7 @@ client.fetchJSON(API_GET['404'])
 
 ```javascript
 import { middlewareClient } from 'thru';
+
 
 const API_GET = {
   200: 'https://jsonplaceholder.typicode.com/posts/1',
