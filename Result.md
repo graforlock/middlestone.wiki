@@ -193,7 +193,7 @@ function handleResult(Result) {
           return Result;
         default: 
           badRequest(Result.unwrap());
-          return Request;
+          return Result;
     }
  }
 client.fetchJSON(API_GET['200'])
