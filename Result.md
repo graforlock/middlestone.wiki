@@ -120,3 +120,30 @@ mapped.unwrap(); // now 'Some value.'
 
 
 _ _ _
+
+*Example use of Result API*:
+
+1) Standard way, using `.map` and `.orElse` :
+
+```javascript
+import { middlewareClient } from 'thru';
+ 
+const API_GET = {
+  200: 'https://jsonplaceholder.typicode.com/posts/1',
+  404: 'https://jsonplaceholder.typicode.com/bad-route'
+};
+
+const client = middlewareClient(x => x.body); // get post body
+
+const handleOk = (x) => x.then(x => alert(JSON.stringify(x))),
+      handleErr = (err) =>  alert(`Error: ${err}`);
+
+client.fetchJSON(API_GET['200'])
+   .then(Result => Result.map(handleOk)
+          	     .orElse(handleErr)); // alert box will show post body.
+
+client.fetchJSON(API_GET['404'])
+   .then(Result => Result.map(handleOk)
+          	     .orElse(handleErr)); // alert box will show Error: 404.
+
+```
