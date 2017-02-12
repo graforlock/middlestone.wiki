@@ -88,7 +88,7 @@ mapped.unwrap(); // now 'Hey! I am new here.'
 ```
 
 #### `.andThen(fn)`
-It will call `fn` on the promise value within `Result` container. Next returned value will be a new promise. Note the clear distinction, so this is not just `.then`, as it is NOT the same, but a simple wrapper for side effects.  
+It will call `fn` on the promise value within `Result` container. Next returned value will be a new promise. Note the clear distinction, so it is NOT the same as calling `.then`, but a simple wrapper for side effects.  
 
 
 ```javascript
