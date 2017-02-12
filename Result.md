@@ -182,7 +182,6 @@ const handleOk = (x) => {
 
 
 function handleResult(Result) {  
-    console.log(Result.inspect());
 	switch(Result.inspect()) {
 		case 'Err(404)' :
           pageNotFound();
