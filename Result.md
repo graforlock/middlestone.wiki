@@ -163,6 +163,7 @@ client.fetchJSON(API_GET['404'])
 2) Pattern matching alternative (for more fine grained `Err` control):
 
 ```javascript
+const middlewareClient = thru.middlewareClient;
 const API_GET = {
   200: 'https://jsonplaceholder.typicode.com/posts/1',
   404: 'https://jsonplaceholder.typicode.com/bad-route'
@@ -180,16 +181,16 @@ const handleOk = (x) => {
 }
 
 
-const handleResult = (Result) => {  
+function handleResult(Result) {  
+    console.log(Result.inspect());
 	switch(Result.inspect()) {
-	  case 'Err(404)' :
+		case 'Err(404)' :
           pageNotFound();
           return Result;
         case 'Err(423)' :
           redirect();
           return Result;
-        case 'Ok([object Promise])'  :
-          handleOk(Result.unwrap());
+        case 'Ok([object Promise])':
           return Result;
         default: 
           badRequest(Result.unwrap());
@@ -198,9 +199,6 @@ const handleResult = (Result) => {
  }
 
 client.fetchJSON(API_GET['200'])
-   .then(Result => handleResult(Result));
-
-client.fetchJSON(API_GET['404'])
-   .then(Result => handleResult(Result));
-
+   .then(Result => handleResult(Result).andThen(handleOk));
+      
 ```
