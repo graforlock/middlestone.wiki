@@ -188,7 +188,7 @@ const handleResult = (Result) => {
         case 'Err(423)' :
           redirect();
           return Result;
-        case 'Ok(200)'  :
+        case 'Ok([object Promise])'  :
           handleOk(Result.unwrap());
           return Result;
         default: 
