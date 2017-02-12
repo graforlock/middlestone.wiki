@@ -171,7 +171,8 @@ client.fetchJSON(API_GET['404'])
 **2.** Pattern matching alternative (for more fine grained `Err` control):
 
 ```javascript
-const middlewareClient = thru.middlewareClient;
+import { middlewareClient } from 'thru';
+
 const API_GET = {
   200: 'https://jsonplaceholder.typicode.com/posts/1',
   404: 'https://jsonplaceholder.typicode.com/bad-route'
