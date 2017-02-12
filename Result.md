@@ -135,7 +135,7 @@ _ _ _
 
 *Example use of Result API*:
 
-1) Standard way, using `.map` and `.orElse` :
+**1.** Standard way, using `.map` and `.orElse` :
 
 ```javascript
 import { middlewareClient } from 'thru';
@@ -160,7 +160,7 @@ client.fetchJSON(API_GET['404'])
 
 ```
 
-2) Pattern matching alternative (for more fine grained `Err` control):
+**2.** Pattern matching alternative (for more fine grained `Err` control):
 
 ```javascript
 const middlewareClient = thru.middlewareClient;
