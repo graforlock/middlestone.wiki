@@ -15,6 +15,13 @@ Returns the value currently held as Result's `x`.
 const result = new Ok(1234);
 
 result.unwrap(); // 1234 
+
+#### `.unwrapOr()`
+Execute unwrap, but if `Ok`, then returns a value, if not, returns an alternative provided value.
+
+#### `.unwrapOrElse()`  
+Execute unwrap, if `Ok`, then returns a value, if not, executes a function and then returns an alternative value.
+
 ```
 
 #### `.isOk()` 
