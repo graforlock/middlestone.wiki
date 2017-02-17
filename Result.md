@@ -22,7 +22,7 @@ result.unwrap(); // 1234
 Execute unwrap, but if `Ok`, then returns a value, if not, returns an alternative provided value.
 
 #### `.unwrapOrElse()`  
-Execute unwrap, if `Ok`, then returns a value, if not, executes a function and then returns an alternative value.
+Execute unwrap, if `Ok`, then returns a value, if not, executes a function and then returns the resulting value.
 
 #### `.isOk()` 
 Determines whether a result is `Ok` type of container.
