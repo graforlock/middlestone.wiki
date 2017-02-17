@@ -2,5 +2,5 @@
 2. [API Reference]()
  - [request]()
  - [middlewareClient]()
- - [Response]()
+ - [Result]()
 3. [Examples]()
