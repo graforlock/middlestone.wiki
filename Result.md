@@ -40,7 +40,7 @@ Determines whether a result is `Err` type of container.
 *Example*:
 
 ```javascript
-result.isError() // false
+result.isErr() // false
 ```
 
 #### `.inspect()`
