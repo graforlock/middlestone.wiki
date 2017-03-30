@@ -101,14 +101,16 @@ mapped.unwrap(); // now 'Hey! I am new here.'
 ```
 
 #### `.andThen(fn)`
-It will call `fn` on the promise value within `Result` container. The next returned value will be a new promise. If not a promise, and check for `.then` presence fails, it will fall back to a `.map` default behaviour. Note that  there is a clear and intentional distinction: calling `.andThen` is NOT the same as calling `.then`, but rather a simple wrapper around it for executing some side effects.  
+It will call `fn` on the promise value within `Result` container. The next returned value will be a new promise. If not, and check for `Promise` presence fails, it will fall back to a `.map` default behavior. 
+
+Note: There is a clear and intentional distinction: calling `.andThen` is NOT the same as calling `.then`, but rather a simple wrapper around it for executing some side effects.  
 
 
 ```javascript
-client.fetchJSON(API_GET['200'])
+client.request(API_GET['200'])
    .then(Result => Result.andThen(handleOk).orElse(x => 'Error'))
                          .andThen(x => {success: x})); 
-// ^ above will always ignore orElse.
+// ^ above will always ignore `.orElse` if successful.
 
 ```
 
@@ -127,8 +129,8 @@ will map the `Ok` container value.
 ```javascript
 
 const ok = {
- value: new Ok(1234),
- deferred: new Ok(new Promise(res => res(1234)))
+ value: Ok.of(1234),
+ deferred: Ok.of(new Promise(res => res(1234)))
 }
 
 const value = ok.value.map(x => x * 2);
@@ -167,16 +169,16 @@ const API_GET = {
   404: 'https://jsonplaceholder.typicode.com/bad-route'
 };
 
-const client = middlewareClient(x => x.body); // get post body
+const client = middlewareClient(x => x.body); // middleware to get post body
 
-const handleOk = (x) => alert(JSON.stringify(x)),
+const handleOk = (x) => alert(x),
       handleErr = (err) =>  alert(`Error: ${err}`);
 
-client.fetchJSON(API_GET['200'])
+client.request(API_GET['200'])
    .then(Result => Result.andThen(handleOk)
           	     .orElse(handleErr)); // alert box will show post body.
 
-client.fetchJSON(API_GET['404'])
+client.request(API_GET['404'])
    .then(Result => Result.andThen(handleOk)
           	     .orElse(handleErr)); // alert box will show Error: 404.
 
@@ -205,8 +207,8 @@ const handleOk = (x) => {
 }
 
 function handleResult(Result) {  
-	switch(Result.inspect()) {
-		case 'Err(404)' :
+    switch(Result.inspect()) {
+	case 'Err(404)' :
           pageNotFound();
           return Result;
         case 'Err(423)' :
@@ -220,7 +222,7 @@ function handleResult(Result) {
     }
  }
 
-client.fetchJSON(API_GET['200'])
+client.request(API_GET['200'])
    .then(Result => handleResult(Result).andThen(handleOk));
       
 ```
