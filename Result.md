@@ -12,7 +12,10 @@ Returns the value currently held as Result's `x`.
 *Example*:
 
 ```javascript
-const result = new Ok(1234);
+const result = Ok.of(1234);
+// Also possible to use new constructor, as in `new Ok(1234)`.
+// It is, however, consider safer to use `.of` in case you'd miss
+// constructor.
 
 result.unwrap(); // 1234 
 
@@ -50,11 +53,11 @@ Returns a `string` with representation of a container type and current `x` value
 
 ```javascript
 match(result.inspect()) {
-  case 'Ok(1234)':
-    parseResult(result.unwrap());
+  case 'Ok([object Promise])':
+    parseAndDo(result.unwrap());
     break;
-  case 'Err(NaN)':
-    catchNaN(result.unwrap());
+  case 'Err(404)':
+    catch404(result.unwrap());
     break;
   default: 
     otherwise(result.unwrap())
@@ -70,12 +73,15 @@ Also known as `Either.Left`, indicates abstraction layer on top of more low leve
 
 
 #### `.map(_)`
-Returns a constant, would not map the value.
+Returns a constant, would not map the value if `Err`.
 
 *Example*:
 
 ```javascript
 const error = new Err('Error has occurred.');
+// Also possible to use new constructor, as in `new Err('Error has occurred.')`.
+// It is, however, consider safer to use `.of` in case you'd miss
+// constructor.
 
 const mapped = error.map(x => true);
 mapped.unwrap(); // still 'Error has occurred.'
@@ -83,11 +89,11 @@ mapped.unwrap(); // still 'Error has occurred.'
 
 
 #### `.orElse(fn)`
-Will map the `Err` container value.
+Will map the `Err` container value. Won't map if type is `Ok`.
 
 
 ```javascript
-const error = new Err('Error has occurred.');
+const error = Err.of('Error has occurred.');
 
 const mapped = error.map(x => true)
      .orElse(_ => 'Hey! I am new here.');
