@@ -14,7 +14,7 @@ Returns the value currently held as Result's `x`.
 ```javascript
 const result = Ok.of(1234);
 // Also possible to use new constructor, as in `new Ok(1234)`.
-// It is, however, consider safer to use `.of` in case you'd miss
+// It is, however, considered safer to use `.of` in case you'd miss
 // constructor.
 
 result.unwrap(); // 1234 
@@ -80,7 +80,7 @@ Returns a constant, would not map the value if `Err`.
 ```javascript
 const error = new Err('Error has occurred.');
 // Also possible to use new constructor, as in `new Err('Error has occurred.')`.
-// It is, however, consider safer to use `.of` in case you'd miss
+// It is, however, considered safer to use `.of` in case you'd miss
 // constructor.
 
 const mapped = error.map(x => true);
