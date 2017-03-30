@@ -21,11 +21,11 @@ result.unwrap(); // 1234
 
 ```
 
-#### `.unwrapOr()`
-Execute unwrap, but if `Ok`, then returns a value, if not, returns an alternative provided value.
+#### `.unwrapOr(x)`
+Execute unwrap. If type is `Ok`, then returns a value, if not, returns an alternative provided value `x`.
 
-#### `.unwrapOrElse()`  
-Execute unwrap, if `Ok`, then returns a value, if not, executes a function and then returns the resulting value.
+#### `.unwrapOrElse(fn)`  
+Execute unwrap.Iif `Ok`, then returns a value, if not, executes a callback function  `fn`and then returns the resulting value.
 
 #### `.isOk()` 
 Determines whether a result is `Ok` type of container.
