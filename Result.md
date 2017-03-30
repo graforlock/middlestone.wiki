@@ -52,7 +52,7 @@ Returns a `string` with representation of a container type and current `x` value
 *Example*:
 
 ```javascript
-match(result.inspect()) {
+switch(result.inspect()) {
   case 'Ok([object Promise])':
     parseAndDo(result.unwrap());
     break;
